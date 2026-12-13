@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next186 SoC PC for Sipeed Tang Nano 20K — 80186 DOS PC on FPGA (FreeDOS, Windows 3.0, HDMI, OPL3)</title>
+<meta name="description" content="Open-source port of the Next186 80186 DOS PC to the Sipeed Tang Nano 20K FPGA: 21.6 MHz CPU, 8 MB SDRAM with 7 MB LIM EMS 4.0, VGA/EGA/CGA over HDMI 720p60, OPL3 AdLib and Sound Blaster, USB keyboard and mouse. Boots FreeDOS and runs Windows 3.0, Wolfenstein 3D and Prince of Persia.">
+<meta name="keywords" content="Next186, Tang Nano 20K, Sipeed, Gowin GW2AR-18, FPGA, 80186, DOS PC, FreeDOS, Windows 3.0, retrocomputing, Verilog, SDRAM, EMS, CGA, VGA, OPL3">
+<link rel="canonical" href="https://paulstetsun.github.io/Next186-Tang-Nano-20K/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Next186 SoC PC for Sipeed Tang Nano 20K">
+<meta property="og:description" content="80186 DOS PC on a Tang Nano 20K FPGA: FreeDOS, Windows 3.0, HDMI, OPL3, USB keyboard and mouse.">
+<meta property="og:url" content="https://paulstetsun.github.io/Next186-Tang-Nano-20K/">
+<meta property="og:image" content="https://paulstetsun.github.io/Next186-Tang-Nano-20K/images/hardware_setup.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Next186 SoC PC for Sipeed Tang Nano 20K",
+  "description": "Overclocked Next186 80186 DOS PC port for the Sipeed Tang Nano 20K FPGA board.",
+  "codeRepository": "https://github.com/PaulStetsun/Next186-Tang-Nano-20K",
+  "programmingLanguage": "Verilog",
+  "author": { "@type": "Person", "name": "Paul Stetsun" },
+  "url": "https://paulstetsun.github.io/Next186-Tang-Nano-20K/"
+}
+</script>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
+img{max-width:100%;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+a{color:#0b5fff}
+</style>
+</head>
+<body>
+<h1>Next186 SoC PC for Sipeed Tang Nano 20K</h1>
+<p>An 80186-compatible DOS PC running on the <strong>Sipeed Tang Nano 20K</strong> FPGA board (Gowin GW2AR-LV18QN88C8/I7), based on Nicolae Dumitrache's Next186 and the Tang Nano 9K port by hi631.</p>
+
+<h2>Features</h2>
+<ul>
+<li>80186 CPU at 21.6 MHz</li>
+<li>8 MB SDR SDRAM: 640 KB conventional memory plus 7 MB hardware LIM EMS 4.0</li>
+<li>VGA, EGA and CGA graphics over HDMI 720p60</li>
+<li>Yamaha OPL3 (AdLib), Sound Blaster and PC speaker audio</li>
+<li>USB keyboard and mouse through the MiSTle FPGA Companion (Raspberry Pi Pico)</li>
+<li>Boots FreeDOS, runs Windows 3.0 (real mode), Wolfenstein 3D, Prince of Persia and more</li>
+</ul>
+
+<h2>Gallery</h2>
+<div class="grid">
+<img src="images/hardware_setup.jpg" alt="Tang Nano 20K with Raspberry Pi Pico companion on a perfboard" loading="lazy">
+<img src="images/windows_30.jpg" alt="Windows 3.0 running on the Next186 FPGA PC" loading="lazy">
+<img src="images/wolfenstein_3d.jpg" alt="Wolfenstein 3D on the Tang Nano 20K DOS PC" loading="lazy">
+<img src="images/prince_of_persia.jpg" alt="Prince of Persia on the Tang Nano 20K DOS PC" loading="lazy">
+<img src="images/chuck_yeager_aft.jpg" alt="Chuck Yeager's Advanced Flight Trainer in CGA mode" loading="lazy">
+<img src="images/doszip_commander.jpg" alt="DosZip Commander file manager" loading="lazy">
+</div>
+
+<h2>Download</h2>
+<p>Bitstream, bootable FreeDOS SD card image and Pico firmware are in the
+<a href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K/releases/latest">latest release</a>.
+Full documentation, wiring tables and known issues are in the
+<a href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K#readme">README on GitHub</a>.</p>
+
+<p><a href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K">Source code on GitHub</a></p>
+</body>
+</html>

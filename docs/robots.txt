@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://paulstetsun.github.io/Next186-Tang-Nano-20K/sitemap.xml
