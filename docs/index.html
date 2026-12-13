@@ -926,6 +926,128 @@
     }
     tr:last-child td { border-bottom: none; }
 
+    /* ================= AI DISCLAIMER & CREDITS ================= */
+    .ai-disclaimer {
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.11), rgba(255, 42, 133, 0.12));
+      border: 2px solid var(--amber);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      box-shadow: 8px 10px 0 #05020e, 0 0 30px rgba(255, 184, 0, 0.16);
+      position: relative;
+    }
+    .ai-disclaimer-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 0.75rem;
+    }
+    .ai-pill {
+      font-family: var(--font-crt);
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      padding: 0.15rem 0.65rem;
+      border-radius: 5px;
+      background: rgba(255, 184, 0, 0.2);
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+    .ai-disclaimer h2 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .ai-disclaimer p {
+      color: #eadff9;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .ai-disclaimer p:last-child { margin-bottom: 0; }
+    .ai-phases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+    .ai-phase {
+      background: rgba(8, 3, 20, 0.78);
+      border: 1px solid rgba(255, 184, 0, 0.35);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .ai-phase strong {
+      display: block;
+      font-family: var(--font-mono);
+      color: var(--amber);
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.2rem;
+    }
+    .credit-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border-cyan);
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+      box-shadow: 6px 8px 0 #05020e, 7px 9px 0 rgba(181, 55, 242, 0.32);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .credit-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+    .credit-role {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--magenta);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    .credit-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: #fff;
+      margin: 0.2rem 0 0.35rem;
+    }
+    .credit-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .credit-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .credit-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--cyan);
+      text-decoration: none;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      transition: background 0.18s, color 0.18s;
+    }
+    .credit-link:hover {
+      background: var(--cyan);
+      color: #070312;
+    }
+
     /* ================= BOTTOM NEON CTA ================= */
     .cta-banner {
       background: linear-gradient(135deg, rgba(255, 42, 133, 0.2), rgba(0, 240, 255, 0.16));
@@ -1023,6 +1145,7 @@
         <a href="#gallery">Screenshots</a>
         <a href="#resources">FPGA Usage</a>
         <a href="#quickstart">Quick Start</a>
+        <a href="#credits">Credits</a>
         <a class="nav-gh" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           GitHub Repo
@@ -1190,6 +1313,42 @@
               <span class="thumb-label">06 FreeDOS</span>
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AI-ASSISTED PORT DISCLAIMER ================= -->
+    <section id="disclaimer" style="padding-top: 0.5rem; padding-bottom: 2.5rem;">
+      <div class="container">
+        <div class="ai-disclaimer">
+          <div class="ai-disclaimer-head">
+            <span class="ai-pill">⚠ EXPERIMENTAL HDL DISCLAIMER</span>
+            <h2>AI-Assisted FPGA Port &amp; 1-Month Hardware Experiment</h2>
+          </div>
+          <p>
+            I bought a <strong>Sipeed Tang Nano 20K</strong> specifically to run the <strong>Next186 DOS PC</strong> core — only to discover it had only been ported to the Tang Nano 9K.
+            Beyond getting a pocket retro PC running, <strong>my personal goal was to test whether modern AI assistants — given enough human persistence — could actually handle complex Verilog, 32-bit SDR SDRAM state machines, and FPGA timing closure</strong>.
+          </p>
+          <p>
+            Starting with zero prior knowledge of Verilog (and only a basic understanding of x86 internals), I spent a full month building and debugging hundreds of bitstreams on real hardware using <strong>only free-tier access to AI models</strong>:
+          </p>
+          <div class="ai-phases">
+            <div class="ai-phase">
+              <strong>PHASE 1 // CLAUDE</strong>
+              Initial Verilog port across free-tier message limits until the first GW2AR-18C bitstream synthesized (which immediately froze on hardware).
+            </div>
+            <div class="ai-phase">
+              <strong>PHASE 2 // CLAUDE + CHATGPT + GROK</strong>
+              Days of step-by-step hardware bring-up to fix the VGA pipeline and SDR SDRAM arbiter until FreeDOS booted reliably.
+            </div>
+            <div class="ai-phase">
+              <strong>PHASE 3 // GEMINI + CLAUDE</strong>
+              Adding 7 MB Hardware LIM EMS 4.0, hardware CGA graphics, the 2048-sample OPL3/Sound Blaster FIFO, RP2040 USB HID Companion, and Windows 3.0 fixes.
+            </div>
+          </div>
+          <p>
+            <strong>Please note:</strong> Because the glue logic, bus adapters, and workarounds were iterated with AI assistance, edge-case bugs or non-standard HDL practices may still exist (see <a href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K#-known-issues-limitations--open-questions" target="_blank" rel="noopener" style="color:var(--cyan);">Known Issues on GitHub</a>). Use at your own risk — and pull requests from experienced FPGA engineers are very welcome!
+          </p>
         </div>
       </div>
     </section>
@@ -1438,6 +1597,88 @@
               </tbody>
             </table>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACKNOWLEDGEMENTS & UPSTREAM AUTHORS ================= -->
+    <section id="credits">
+      <div class="container">
+        <span class="section-kicker">// UPSTREAM_CREDITS.TXT</span>
+        <h2 class="section-title">Acknowledgements &amp; Original Authors</h2>
+        <p class="section-sub">
+          This Tang Nano 20K port stands on the shoulders of brilliant open-source FPGA engineers and retrocomputing developers. Huge thanks to the authors below whose work made this project possible:
+        </p>
+
+        <div class="credits-grid">
+          <article class="credit-card">
+            <div>
+              <div class="credit-role">Primary Baseline · Tang Nano 9K Port</div>
+              <h3>@hi631 (Hiromichi Kitahara)</h3>
+              <p>Author of the Tang Nano 9K Next186 port (<code>Next186_S</code>), embedded Block ROM BIOS loader (<code>Gowin_pROM_bios</code> / <code>bootstrap.asm</code>), and VGA/Mouse test suite.</p>
+            </div>
+            <div class="credit-links">
+              <a class="credit-link" href="https://github.com/hi631/tang-nano-9K/tree/master/DOS/Next186_S" target="_blank" rel="noopener">GitHub: Next186_S ↗</a>
+              <a class="credit-link" href="https://qiita.com/hi631/items/8b847f3415743b602766" target="_blank" rel="noopener">Qiita Article ↗</a>
+            </div>
+          </article>
+
+          <article class="credit-card">
+            <div>
+              <div class="credit-role">Original Core Architect</div>
+              <h3>Nicolae Dumitrache</h3>
+              <p>Creator of the original <strong>Next186 SoC PC</strong> core — high-speed 80186-compatible CPU, VGA/EGA graphics controller, Yamaha OPL3 FM synthesizer, 8042 PS/2, and custom BIOS.</p>
+            </div>
+            <div class="credit-links">
+              <a class="credit-link" href="https://opencores.org/projects/next186" target="_blank" rel="noopener">OpenCores: next186 ↗</a>
+            </div>
+          </article>
+
+          <article class="credit-card">
+            <div>
+              <div class="credit-role">USB Keyboard &amp; Mouse over SPI</div>
+              <h3>Till Harbaum &amp; MiSTle-Dev</h3>
+              <p>Creators of the <strong>MiSTle FPGA Companion</strong> protocol and unmodified RP2040 / BL616 / ESP32-S2 USB HID host firmware used by this port.</p>
+            </div>
+            <div class="credit-links">
+              <a class="credit-link" href="https://github.com/MiSTle-Dev/FPGA-Companion" target="_blank" rel="noopener">GitHub: FPGA-Companion ↗</a>
+              <a class="credit-link" href="https://github.com/MiSTle-Dev/FPGA-Companion/releases" target="_blank" rel="noopener">Firmware Releases ↗</a>
+            </div>
+          </article>
+
+          <article class="credit-card">
+            <div>
+              <div class="credit-role">GW2AR-18C SDR SDRAM Controller</div>
+              <h3>nand2mario &amp; Sipeed</h3>
+              <p>Tang Nano 20K internal SDR SDRAM timing reference and state machine (<code>sdram-tang-nano-20k</code> / <code>nestang</code>) adapted for our 32-bit byte-masked bus.</p>
+            </div>
+            <div class="credit-links">
+              <a class="credit-link" href="https://github.com/nand2mario/sdram-tang-nano-20k" target="_blank" rel="noopener">sdram-tang-nano-20k ↗</a>
+              <a class="credit-link" href="https://github.com/sipeed/TangNano-20K-example" target="_blank" rel="noopener">TangNano-20K-example ↗</a>
+            </div>
+          </article>
+
+          <article class="credit-card">
+            <div>
+              <div class="credit-role">720p60 HDMI TMDS Video Encoder</div>
+              <h3>Clifford Wolf</h3>
+              <p>Author of the ISC-licensed <strong>SimpleVOut (<code>svo_*</code>)</strong> TMDS encoder modules driving the digital 720p60 HDMI output.</p>
+            </div>
+            <div class="credit-links">
+              <a class="credit-link" href="https://github.com/cliffordwolf/SimpleVOut" target="_blank" rel="noopener">GitHub: SimpleVOut ↗</a>
+            </div>
+          </article>
+
+          <article class="credit-card">
+            <div>
+              <div class="credit-role">Early 20K Bring-Up Reference</div>
+              <h3>CoreRasurae</h3>
+              <p>Early incomplete Tang Nano 20K Next186 attempt partially referenced during initial project bring-up.</p>
+            </div>
+            <div class="credit-links">
+              <a class="credit-link" href="https://github.com/CoreRasurae/Next186Simple" target="_blank" rel="noopener">GitHub: Next186Simple ↗</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
