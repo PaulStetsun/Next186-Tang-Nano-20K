@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Next186 SoC PC for Sipeed Tang Nano 20K — 80186 DOS PC on Gowin FPGA (FreeDOS, Windows 3.0, HDMI, OPL3)</title>
+  <title>Next186 SoC PC for Sipeed Tang Nano 20K — 80186 Retro DOS PC on Gowin FPGA (FreeDOS, Windows 3.0, HDMI, OPL3)</title>
   <meta name="description" content="Open-source Verilog port of the Next186 80186 retro DOS PC to the Sipeed Tang Nano 20K FPGA (Gowin GW2AR-LV18QN88C8/I7): 21.6 MHz CPU, 8 MB SDR SDRAM with 7 MB Hardware LIM EMS 4.0, HDMI 720p60 VGA/EGA/CGA, Yamaha OPL3 AdLib & Sound Blaster audio, USB Keyboard & Mouse via Raspberry Pi Pico MiSTle FPGA Companion. Boots FreeDOS and runs Microsoft Windows 3.0, Wolfenstein 3D, Prince of Persia, and Chuck Yeager's AFT.">
-  <meta name="keywords" content="Next186, Tang Nano 20K, Sipeed Tang Nano 20K, Gowin GW2AR-18, GW2AR-LV18QN88C8/I7, FPGA DOS PC, 80186 FPGA, x86 FPGA, FreeDOS FPGA, Windows 3.0 FPGA, Wolfenstein 3D FPGA, Prince of Persia FPGA, retrocomputing, Verilog, SDR SDRAM controller, Hardware LIM EMS 4.0, Yamaha OPL3 AdLib FPGA, Sound Blaster FPGA, HDMI 720p60 VGA EGA CGA, MiSTle FPGA Companion, Raspberry Pi Pico RP2040 USB HID, CuteMouse CTMOUSE, SETKBD, open source FPGA core">
+  <meta name="keywords" content="Next186, Tang Nano 20K, Sipeed Tang Nano 20K, Gowin GW2AR-18, GW2AR-LV18QN88C8/I7, FPGA DOS PC, 80186 FPGA, x86 FPGA, FreeDOS FPGA, Windows 3.0 FPGA, Wolfenstein 3D FPGA, Prince of Persia FPGA, Chuck Yeager Advanced Flight Trainer CGA, retrocomputing, Verilog, SDR SDRAM controller, Hardware LIM EMS 4.0, Yamaha OPL3 AdLib FPGA, Sound Blaster FPGA, HDMI 720p60 VGA EGA CGA, MiSTle FPGA Companion, Raspberry Pi Pico RP2040 USB HID, CuteMouse CTMOUSE, SETKBD, open source FPGA core">
   <meta name="author" content="Paul Stetsun">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://paulstetsun.github.io/Next186-Tang-Nano-20K/">
@@ -13,14 +13,19 @@
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Next186 Tang Nano 20K">
-  <meta property="og:title" content="Next186 SoC PC for Sipeed Tang Nano 20K — 80186 DOS PC on FPGA">
+  <meta property="og:title" content="Next186 SoC PC for Sipeed Tang Nano 20K — 80186 Retro DOS PC on FPGA">
   <meta property="og:description" content="Overclocked 21.6 MHz 80186 DOS PC on Sipeed Tang Nano 20K: 8 MB SDRAM (7 MB Hardware EMS 4.0), HDMI 720p60 VGA/EGA/CGA, OPL3 + Sound Blaster, USB Keyboard/Mouse via RP2040 Companion. Runs FreeDOS, Windows 3.0 & classic DOS games.">
   <meta property="og:url" content="https://paulstetsun.github.io/Next186-Tang-Nano-20K/">
-  <meta property="og:image" content="https://paulstetsun.github.io/Next186-Tang-Nano-20K/images/hardware_setup.jpg">
+  <meta property="og:image" content="https://paulstetsun.github.io/Next186-Tang-Nano-20K/images/windows_30.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Next186 SoC PC for Sipeed Tang Nano 20K">
   <meta name="twitter:description" content="80186 @ 21.6 MHz DOS PC on Gowin GW2AR-18 FPGA with HDMI 720p60, 7 MB Hardware EMS, OPL3 audio, and USB HID Companion.">
-  <meta name="twitter:image" content="https://paulstetsun.github.io/Next186-Tang-Nano-20K/images/hardware_setup.jpg">
+  <meta name="twitter:image" content="https://paulstetsun.github.io/Next186-Tang-Nano-20K/images/windows_30.jpg">
+
+  <!-- Retro-Cyber Fonts (non-blocking swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
 
   <!-- Structured Data for Google Rich Results -->
   <script type="application/ld+json">
@@ -42,81 +47,160 @@
       "url": "https://github.com/PaulStetsun"
     },
     "url": "https://paulstetsun.github.io/Next186-Tang-Nano-20K/",
-    "image": "https://paulstetsun.github.io/Next186-Tang-Nano-20K/images/hardware_setup.jpg"
+    "image": [
+      "https://paulstetsun.github.io/Next186-Tang-Nano-20K/images/hardware_setup.jpg",
+      "https://paulstetsun.github.io/Next186-Tang-Nano-20K/images/windows_30.jpg",
+      "https://paulstetsun.github.io/Next186-Tang-Nano-20K/images/wolfenstein_3d.jpg"
+    ]
   }
   </script>
 
   <style>
     :root {
-      --bg: #060913;
-      --bg-2: #0b1121;
-      --surface: rgba(15, 23, 42, 0.72);
-      --surface-strong: rgba(15, 23, 42, 0.92);
-      --border: rgba(56, 189, 248, 0.18);
-      --border-bright: rgba(56, 189, 248, 0.45);
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --emerald: #34d399;
-      --purple: #a78bfa;
-      --amber: #fbbf24;
-      --rose: #fb7185;
-      --radius: 16px;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --bg: #070312;
+      --bg-deep: #0d0522;
+      --surface: rgba(18, 9, 38, 0.78);
+      --surface-strong: rgba(14, 7, 30, 0.94);
+      --cyan: #00f0ff;
+      --magenta: #ff2a85;
+      --purple: #b537f2;
+      --green: #39ff14;
+      --amber: #ffb800;
+      --text: #f1eaff;
+      --muted: #b6a6d6;
+      --border-cyan: rgba(0, 240, 255, 0.35);
+      --border-pink: rgba(255, 42, 133, 0.4);
+      --font-display: "Chakra Petch", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      --font-crt: "VT323", "JetBrains Mono", monospace;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.62;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Animated Isometric PCB Grid Background with Parallax */
-    .iso-bg {
+    /* Subtle global CRT scanline texture */
+    body::after {
+      content: "";
       position: fixed;
-      inset: -20%;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.16) 3px,
+        rgba(0, 0, 0, 0.16) 4px
+      );
+      opacity: 0.45;
+    }
+
+    /* Synthwave Neon Perspective Grid + Parallax Horizon */
+    .synth-sky {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(181, 55, 242, 0.25), transparent 70%),
+        radial-gradient(circle at 80% 20%, rgba(255, 42, 133, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 30%, rgba(0, 240, 255, 0.16), transparent 45%),
+        linear-gradient(180deg, #05020d 0%, #110529 55%, #1a0636 100%);
+      pointer-events: none;
+    }
+
+    .synth-sun {
+      position: fixed;
+      top: 12vh;
+      left: 50%;
+      width: 440px;
+      height: 440px;
+      margin-left: -220px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 184, 0, 0.22) 0%, rgba(255, 42, 133, 0.28) 55%, rgba(181, 55, 242, 0.05) 100%);
+      filter: blur(2px);
+      z-index: -2;
+      opacity: 0.42;
+      pointer-events: none;
+      mask-image: repeating-linear-gradient(
+        180deg,
+        #000 0px,
+        #000 14px,
+        transparent 14px,
+        transparent 20px
+      );
+      -webkit-mask-image: repeating-linear-gradient(
+        180deg,
+        #000 0px,
+        #000 14px,
+        transparent 14px,
+        transparent 20px
+      );
+      will-change: transform;
+    }
+
+    .synth-grid-wrap {
+      position: fixed;
+      left: -25%;
+      right: -25%;
+      bottom: -18vh;
+      height: 68vh;
+      perspective: 420px;
       z-index: -2;
       pointer-events: none;
+    }
+    .synth-grid {
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 0%;
+      transform: rotateX(68deg);
       background-image:
-        linear-gradient(30deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-        linear-gradient(150deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(52, 211, 153, 0.03) 1px, transparent 1px);
-      background-size: 64px 110px, 64px 110px, 64px 64px;
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
+        linear-gradient(to right, rgba(0, 240, 255, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 42, 133, 0.28) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 35%, #000 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 35%, #000 100%);
+      will-change: background-position;
     }
 
-    .glow-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.28;
-      z-index: -1;
-      pointer-events: none;
-      will-change: transform;
+    /* BIOS Top Ticker */
+    .bios-bar {
+      background: linear-gradient(90deg, rgba(255, 42, 133, 0.2), rgba(0, 240, 255, 0.16), rgba(181, 55, 242, 0.2));
+      border-bottom: 1px solid rgba(0, 240, 255, 0.28);
+      font-family: var(--font-crt);
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      padding: 0.28rem 1rem;
+      text-align: center;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
     }
-    .orb-1 { width: 520px; height: 520px; background: #0284c7; top: -140px; left: -120px; }
-    .orb-2 { width: 460px; height: 460px; background: #7c3aed; top: 38%; right: -140px; }
-    .orb-3 { width: 420px; height: 420px; background: #059669; bottom: -120px; left: 25%; }
+    .bios-bar span.ok { color: var(--green); text-shadow: 0 0 8px rgba(57, 255, 20, 0.7); }
+    .bios-bar span.pink { color: var(--magenta); text-shadow: 0 0 8px rgba(255, 42, 133, 0.7); }
 
-    /* Top Navbar */
+    /* Sticky Navbar */
     .nav {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.78);
-      border-bottom: 1px solid var(--border);
+      z-index: 60;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 3, 20, 0.84);
+      border-bottom: 1px solid var(--border-pink);
+      box-shadow: 0 4px 28px rgba(255, 42, 133, 0.14);
     }
     .nav-inner {
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0.85rem 1.5rem;
+      padding: 0.75rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -125,355 +209,557 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.7rem;
       text-decoration: none;
       color: #fff;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      font-size: 1.05rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
     }
     .brand-chip {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      display: grid;
-      place-items: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: #060913;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--magenta), var(--cyan));
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #070312;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.65), 0 0 24px rgba(255, 42, 133, 0.45);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
+      gap: 1.2rem;
     }
     .nav-links a {
+      font-family: var(--font-display);
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s, text-shadow 0.2s;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover {
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan);
+    }
     .nav-gh {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--border-bright);
+      padding: 0.42rem 0.95rem;
+      border-radius: 8px;
+      background: rgba(255, 42, 133, 0.16);
+      border: 1px solid var(--magenta);
       color: #fff !important;
-      font-weight: 600 !important;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.35);
+      transition: transform 0.18s, box-shadow 0.2s, background 0.2s !important;
     }
     .nav-gh:hover {
-      background: rgba(56, 189, 248, 0.25);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+      background: rgba(255, 42, 133, 0.32);
+      box-shadow: 0 0 22px rgba(255, 42, 133, 0.75);
       transform: translateY(-1px);
+      text-shadow: none !important;
     }
 
-    /* Container & Sections */
     .container {
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
-    section {
-      padding: 4.5rem 0;
-    }
+    section { padding: 4.2rem 0; }
+
     .section-kicker {
       display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
+      font-family: var(--font-crt);
+      font-size: 1.3rem;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--cyan);
-      margin-bottom: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--magenta);
+      text-shadow: 0 0 10px rgba(255, 42, 133, 0.65);
+      margin-bottom: 0.3rem;
     }
     .section-title {
-      font-size: clamp(1.7rem, 3vw, 2.4rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.1vw, 2.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
       color: #fff;
-      margin-bottom: 0.85rem;
+      text-shadow: 0 0 20px rgba(0, 240, 255, 0.28);
+      margin-bottom: 0.75rem;
     }
     .section-sub {
       color: var(--muted);
-      max-width: 720px;
-      margin-bottom: 2.4rem;
+      max-width: 760px;
+      margin-bottom: 2.3rem;
       font-size: 1.02rem;
     }
 
-    /* Hero Section */
+    /* ================= HERO + LIVE CAROUSEL ================= */
     .hero {
-      padding: 4.5rem 0 5rem;
-      position: relative;
+      padding: 3rem 0 4.5rem;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 3rem;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 2.6rem;
       align-items: center;
     }
+
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.35rem;
+      gap: 0.48rem;
+      margin-bottom: 1.15rem;
     }
     .badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
       font-weight: 600;
-      padding: 0.32rem 0.7rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(15, 23, 42, 0.8);
-      color: #cbd5e1;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(14, 7, 30, 0.88);
+      border: 1px solid var(--border-cyan);
+      color: #e2f9ff;
+      box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.12);
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.38rem;
     }
+    .badge.pink { border-color: var(--border-pink); color: #ffd9ea; box-shadow: inset 0 0 10px rgba(255, 42, 133, 0.15); }
+    .badge.amber { border-color: rgba(255, 184, 0, 0.45); color: #fff0c2; }
     .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
     .dot-cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
-    .dot-green { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .dot-green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot-pink { background: var(--magenta); box-shadow: 0 0 8px var(--magenta); }
     .dot-amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-    .dot-purple { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
-    .dot-rose { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 4.4vw, 3.55rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.1vw, 3.45rem);
+      font-weight: 700;
+      line-height: 1.06;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
       color: #fff;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
     }
-    .gradient-text {
-      background: linear-gradient(110deg, #38bdf8 0%, #34d399 48%, #a78bfa 100%);
+    .neon-title {
+      background: linear-gradient(95deg, #00f0ff 0%, #ff2a85 52%, #ffb800 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(255, 42, 133, 0.35));
     }
     .hero-desc {
-      font-size: 1.08rem;
-      color: #cbd5e1;
-      margin-bottom: 2rem;
-      max-width: 600px;
+      font-size: 1.03rem;
+      color: #dcd3f2;
+      margin-bottom: 1.75rem;
     }
+    .hero-desc strong { color: #fff; }
 
-    /* 3D Isometric Buttons */
+    /* Retro Arcade 3D Neon Buttons */
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.95rem;
+      gap: 0.9rem;
       align-items: center;
     }
     .btn {
-      position: relative;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      padding: 0.88rem 1.5rem;
-      border-radius: 12px;
+      padding: 0.85rem 1.35rem;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, filter 0.2s;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, filter 0.2s;
       user-select: none;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    .btn-neon-pink {
+      background: linear-gradient(135deg, #ff2a85, #b537f2);
       color: #fff;
-      box-shadow: 0 6px 0 #1e3a8a, 0 14px 32px rgba(14, 165, 233, 0.42);
+      border: 1px solid #ff7ab3;
+      box-shadow: 0 5px 0 #69093b, 0 0 24px rgba(255, 42, 133, 0.55);
     }
-    .btn-primary:hover {
+    .btn-neon-pink:hover {
       transform: translateY(-3px);
-      box-shadow: 0 9px 0 #1e3a8a, 0 20px 42px rgba(14, 165, 233, 0.55);
-      filter: brightness(1.08);
+      box-shadow: 0 8px 0 #69093b, 0 0 36px rgba(255, 42, 133, 0.85);
+      filter: brightness(1.1);
     }
-    .btn-primary:active {
+    .btn-neon-pink:active {
       transform: translateY(3px);
-      box-shadow: 0 2px 0 #1e3a8a, 0 6px 14px rgba(14, 165, 233, 0.35);
+      box-shadow: 0 2px 0 #69093b, 0 0 18px rgba(255, 42, 133, 0.6);
     }
 
-    .btn-emerald {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #03150e;
-      box-shadow: 0 6px 0 #064e3b, 0 14px 30px rgba(16, 185, 129, 0.35);
+    .btn-neon-cyan {
+      background: linear-gradient(135deg, #00f0ff, #00a3ff);
+      color: #060312;
+      border: 1px solid #a6faff;
+      box-shadow: 0 5px 0 #034973, 0 0 24px rgba(0, 240, 255, 0.5);
     }
-    .btn-emerald:hover {
+    .btn-neon-cyan:hover {
       transform: translateY(-3px);
-      box-shadow: 0 9px 0 #064e3b, 0 20px 38px rgba(16, 185, 129, 0.5);
+      box-shadow: 0 8px 0 #034973, 0 0 36px rgba(0, 240, 255, 0.85);
       filter: brightness(1.06);
     }
-    .btn-emerald:active {
+    .btn-neon-cyan:active {
       transform: translateY(3px);
-      box-shadow: 0 2px 0 #064e3b;
+      box-shadow: 0 2px 0 #034973;
     }
 
-    .btn-ghost {
-      background: rgba(15, 23, 42, 0.85);
-      color: #e2e8f0;
-      border: 1px solid var(--border-bright);
-      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.95), 0 10px 24px rgba(0, 0, 0, 0.35);
+    .btn-neon-ghost {
+      background: rgba(14, 7, 30, 0.88);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 5px 0 #0a1f33, 0 0 14px rgba(0, 240, 255, 0.22);
     }
-    .btn-ghost:hover {
+    .btn-neon-ghost:hover {
       transform: translateY(-3px);
-      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.14);
       color: #fff;
-      box-shadow: 0 8px 0 rgba(15, 23, 42, 0.95), 0 16px 30px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 8px 0 #0a1f33, 0 0 24px rgba(0, 240, 255, 0.5);
     }
 
-    /* Isometric 3D Hero Stage */
-    .iso-stage {
-      perspective: 1400px;
+    /* ================= ISOMETRIC CRT SHOWCASE CAROUSEL ================= */
+    .carousel-stage {
+      perspective: 1500px;
       position: relative;
-      padding: 1.5rem 0;
     }
-    .iso-stack {
+    .crt-rig {
       position: relative;
       transform-style: preserve-3d;
-      transform: rotateX(16deg) rotateY(-18deg) rotateZ(2deg);
+      transform: rotateX(6deg) rotateY(-10deg);
       transition: transform 0.22s ease-out;
       will-change: transform;
     }
-    .iso-base-shadow {
-      position: absolute;
-      inset: 8%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.4), transparent 72%);
-      transform: translateZ(-55px);
-      filter: blur(28px);
-      pointer-events: none;
-    }
-    .iso-plate {
+    .crt-bezel {
       position: relative;
-      border-radius: 20px;
-      padding: 10px;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.35), rgba(167, 139, 250, 0.22));
+      background: linear-gradient(155deg, #1b0e36 0%, #0b051c 100%);
+      border: 2px solid var(--cyan);
+      border-radius: 18px;
+      padding: 12px;
       box-shadow:
-        -12px 18px 0 rgba(15, 23, 42, 0.95),
-        -14px 20px 0 rgba(56, 189, 248, 0.28),
-        0 34px 70px rgba(0, 0, 0, 0.72);
+        12px 16px 0 #070214,
+        14px 18px 0 var(--magenta),
+        0 0 42px rgba(0, 240, 255, 0.3),
+        0 28px 65px rgba(0, 0, 0, 0.85);
       transform-style: preserve-3d;
     }
-    .iso-plate img {
-      display: block;
-      width: 100%;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+
+    /* CRT Window Title Bar */
+    .crt-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.4rem 0.75rem 0.65rem;
+      font-family: var(--font-crt);
+      font-size: 1.22rem;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+      margin-bottom: 10px;
     }
-    .iso-float {
-      position: absolute;
-      background: rgba(9, 14, 28, 0.92);
-      border: 1px solid var(--border-bright);
-      border-radius: 12px;
-      padding: 0.55rem 0.85rem;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
+    .crt-leds {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .crt-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .crt-led.pwr { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .crt-led.hdd { background: var(--magenta); box-shadow: 0 0 8px var(--magenta); animation: blink 1.4s infinite; }
+    .crt-led.ems { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .crt-mode-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(255, 42, 133, 0.2);
+      border: 1px solid var(--magenta);
       color: #fff;
+      text-transform: uppercase;
+    }
+
+    /* Screen Viewport */
+    .crt-screen {
+      position: relative;
+      aspect-ratio: 16 / 9.4;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #020108;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.85);
+    }
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s ease, transform 0.45s ease;
+      transform: scale(1.03);
+    }
+    .carousel-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* CRT Screen Flash Effect on Switch */
+    .crt-flash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 240, 255, 0.35), rgba(255, 42, 133, 0.2));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .crt-flash.fire { opacity: 1; }
+
+    /* Prev / Next Arcade Arrows inside Screen */
+    .c-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--cyan);
+      background: rgba(8, 3, 20, 0.82);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+      transition: background 0.18s, color 0.18s, box-shadow 0.18s, transform 0.18s;
+    }
+    .c-arrow:hover {
+      background: var(--cyan);
+      color: #070312;
+      box-shadow: 0 0 22px var(--cyan);
+      transform: translateY(-50%) scale(1.08);
+    }
+    .c-prev { left: 10px; }
+    .c-next { right: 10px; }
+
+    /* Caption & Autoplay Progress Bar inside Bezel */
+    .crt-caption-bar {
+      padding: 0.7rem 0.4rem 0.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .crt-caption-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .crt-caption-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.12rem;
+    }
+    .crt-counter {
+      font-family: var(--font-crt);
+      font-size: 1.35rem;
+      color: var(--amber);
+      white-space: nowrap;
+      text-shadow: 0 0 8px rgba(255, 184, 0, 0.6);
+    }
+
+    .crt-progress-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .crt-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--amber));
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    /* Floating Isometric 3D HUD Badges */
+    .hud-chip {
+      position: absolute;
+      background: rgba(10, 4, 26, 0.94);
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      padding: 0.38rem 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 16px rgba(0, 240, 255, 0.3);
       pointer-events: none;
     }
-    .iso-float strong { display: block; color: var(--cyan); font-size: 0.82rem; }
-    .iso-float-1 { top: -18px; right: -16px; transform: translateZ(48px); }
-    .iso-float-2 { bottom: -16px; left: -18px; transform: translateZ(62px); border-color: rgba(52, 211, 153, 0.55); }
-    .iso-float-2 strong { color: var(--emerald); }
-    .iso-float-3 { bottom: 32px; right: -22px; transform: translateZ(38px); border-color: rgba(167, 139, 250, 0.55); }
-    .iso-float-3 strong { color: var(--purple); }
+    .hud-chip strong { color: var(--green); display: block; font-size: 0.76rem; }
+    .hud-top-right {
+      top: -14px;
+      right: -12px;
+      transform: translateZ(42px);
+      border-color: var(--green);
+    }
 
-    /* Cards Grid with Isometric Tilt */
+    /* Thumbnail Strip (All 6 Visible Immediately!) */
+    .thumb-strip {
+      margin-top: 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.55rem;
+    }
+    .thumb-btn {
+      background: rgba(14, 7, 30, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 9px;
+      padding: 4px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      color: var(--muted);
+    }
+    .thumb-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+    .thumb-btn.active {
+      border-color: var(--magenta);
+      background: rgba(255, 42, 133, 0.18);
+      box-shadow: 0 0 16px rgba(255, 42, 133, 0.5);
+      color: #fff;
+    }
+    .thumb-btn img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .thumb-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 2px;
+      text-transform: uppercase;
+    }
+
+    /* ================= ARCHITECTURE CARDS ================= */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 1.35rem;
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-cyan);
       border-radius: var(--radius);
-      padding: 1.55rem;
+      padding: 1.5rem;
       backdrop-filter: blur(12px);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 6px 8px 0 rgba(7, 3, 18, 0.9), 7px 9px 0 rgba(0, 240, 255, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       transform-style: preserve-3d;
       position: relative;
-      overflow: hidden;
     }
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.25s;
-      pointer-events: none;
+    .card:nth-child(even) {
+      border-color: var(--border-pink);
+      box-shadow: 6px 8px 0 rgba(7, 3, 18, 0.9), 7px 9px 0 rgba(255, 42, 133, 0.28);
     }
     .card:hover {
-      border-color: var(--border-bright);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 24px rgba(56, 189, 248, 0.12);
+      border-color: var(--cyan);
+      box-shadow: 8px 11px 0 rgba(7, 3, 18, 0.95), 9px 12px 0 var(--magenta), 0 0 26px rgba(0, 240, 255, 0.25);
     }
-    .card:hover::before { opacity: 1; }
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+    .card-tag {
+      font-family: var(--font-crt);
+      font-size: 1.15rem;
+      color: var(--amber);
+      letter-spacing: 0.08em;
+      display: inline-block;
+      margin-bottom: 0.35rem;
     }
     .card h3 {
-      font-size: 1.12rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
       color: #fff;
-      margin-bottom: 0.45rem;
-      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
     }
     .card p {
       font-size: 0.93rem;
       color: var(--muted);
     }
     .card code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.84em;
+      font-family: var(--font-mono);
+      font-size: 0.82em;
       color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
-      padding: 0.1rem 0.35rem;
-      border-radius: 5px;
+      background: rgba(0, 240, 255, 0.11);
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
     }
 
-    /* Gallery */
+    /* ================= FULL GALLERY GRID ================= */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
       gap: 1.4rem;
     }
     .shot {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-cyan);
       border-radius: var(--radius);
       overflow: hidden;
       cursor: zoom-in;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 6px 8px 0 #060210, 7px 9px 0 rgba(255, 42, 133, 0.35);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .shot:hover {
-      transform: translateY(-6px) scale(1.01);
-      border-color: var(--border-bright);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      transform: translateY(-5px);
+      border-color: var(--magenta);
+      box-shadow: 8px 12px 0 #060210, 9px 13px 0 var(--cyan), 0 0 28px rgba(255, 42, 133, 0.35);
     }
     .shot-img-wrap {
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      background: #020617;
+      background: #03010a;
+      position: relative;
     }
     .shot img {
       width: 100%;
@@ -483,30 +769,32 @@
       transition: transform 0.45s ease;
     }
     .shot:hover img { transform: scale(1.05); }
-    .shot-body {
-      padding: 1.05rem 1.2rem;
-    }
+    .shot-body { padding: 1.05rem 1.2rem; }
     .shot-body h3 {
-      font-size: 1rem;
+      font-family: var(--font-display);
+      font-size: 1.03rem;
       color: #fff;
+      text-transform: uppercase;
       margin-bottom: 0.3rem;
     }
-    .shot-body p {
-      font-size: 0.87rem;
-      color: var(--muted);
+    .shot-body p { font-size: 0.88rem; color: var(--muted); }
+    .shot-body code {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      font-size: 0.83em;
     }
 
-    /* FPGA Resource Bars */
+    /* ================= FPGA RESOURCE BARS ================= */
     .res-panel {
       background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      border: 1px solid var(--cyan);
+      border-radius: 18px;
       padding: 2rem;
-      box-shadow: var(--shadow);
+      box-shadow: 10px 12px 0 #05020e, 11px 13px 0 var(--magenta), 0 0 35px rgba(0, 240, 255, 0.16);
     }
     .res-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.4rem 2.2rem;
     }
     .res-item-head {
@@ -514,123 +802,158 @@
       justify-content: space-between;
       align-items: baseline;
       margin-bottom: 0.45rem;
-      font-size: 0.92rem;
     }
-    .res-name { font-weight: 700; color: #fff; }
+    .res-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      font-size: 0.95rem;
+    }
     .res-val {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-mono);
       font-size: 0.82rem;
       color: var(--cyan);
     }
     .bar-track {
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
+      height: 12px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
       overflow: hidden;
       margin-bottom: 0.35rem;
     }
     .bar-fill {
       height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+      background: repeating-linear-gradient(
+        90deg,
+        var(--cyan) 0px,
+        var(--cyan) 8px,
+        rgba(0, 240, 255, 0.55) 8px,
+        rgba(0, 240, 255, 0.55) 11px
+      );
+      box-shadow: 0 0 12px var(--cyan);
     }
-    .bar-purple { background: linear-gradient(90deg, #818cf8, #c084fc); }
-    .bar-amber { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .bar-pink {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--magenta) 0px,
+        var(--magenta) 8px,
+        rgba(255, 42, 133, 0.55) 8px,
+        rgba(255, 42, 133, 0.55) 11px
+      );
+      box-shadow: 0 0 12px var(--magenta);
+    }
+    .bar-amber {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--amber) 0px,
+        var(--amber) 8px,
+        rgba(255, 184, 0, 0.55) 8px,
+        rgba(255, 184, 0, 0.55) 11px
+      );
+      box-shadow: 0 0 12px var(--amber);
+    }
     .res-note { font-size: 0.8rem; color: var(--muted); }
 
-    /* Setup & Terminal / Tables */
+    /* ================= DOS TERMINAL & WIRING TABLE ================= */
     .split-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.6rem;
     }
-    .terminal {
-      background: #030712;
-      border: 1px solid var(--border);
+    .dos-box {
+      background: #04020c;
+      border: 2px solid var(--green);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: 8px 10px 0 #05020e, 0 0 26px rgba(57, 255, 20, 0.18);
     }
-    .terminal-bar {
+    .dos-bar {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1rem;
-      background: rgba(30, 41, 59, 0.7);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+      background: rgba(57, 255, 20, 0.14);
+      border-bottom: 1px solid rgba(57, 255, 20, 0.35);
+      font-family: var(--font-crt);
+      font-size: 1.2rem;
+      color: var(--green);
+      letter-spacing: 0.06em;
     }
-    .t-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .terminal pre {
+    .dos-box pre {
       padding: 1.15rem 1.25rem;
       overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      line-height: 1.6;
-      color: #a5f3fc;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.62;
+      color: #d7ffe0;
     }
-    .terminal .cm { color: #64748b; }
-    .terminal .kw { color: #34d399; font-weight: 700; }
+    .dos-box .cm { color: #6e8f77; }
+    .dos-box .kw { color: var(--green); font-weight: 700; }
+    .dos-box .arg { color: var(--amber); }
 
     .table-wrap {
       overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      border: 2px solid var(--magenta);
       border-radius: var(--radius);
+      box-shadow: 8px 10px 0 #05020e, 0 0 26px rgba(255, 42, 133, 0.18);
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
     th, td {
       text-align: left;
-      padding: 0.8rem 1rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 0.78rem 0.95rem;
+      border-bottom: 1px solid rgba(255, 42, 133, 0.18);
     }
     th {
-      color: #fff;
+      font-family: var(--font-display);
+      color: var(--cyan);
       font-weight: 700;
-      background: rgba(30, 41, 59, 0.55);
+      background: rgba(255, 42, 133, 0.14);
       font-size: 0.82rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
     td code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--emerald);
-      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      color: var(--amber);
+      font-size: 0.83rem;
     }
     tr:last-child td { border-bottom: none; }
 
-    /* Callout Banner */
+    /* ================= BOTTOM NEON CTA ================= */
     .cta-banner {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(124, 58, 237, 0.18));
-      border: 1px solid var(--border-bright);
-      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.2), rgba(0, 240, 255, 0.16));
+      border: 2px solid var(--cyan);
+      border-radius: 20px;
       padding: 2.8rem 2rem;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: 10px 12px 0 #05020e, 12px 14px 0 var(--magenta), 0 0 40px rgba(255, 42, 133, 0.25);
     }
     .cta-banner h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
       color: #fff;
       margin-bottom: 0.7rem;
     }
     .cta-banner p {
-      color: #cbd5e1;
-      max-width: 650px;
+      color: #e2d8f7;
+      max-width: 680px;
       margin: 0 auto 1.7rem;
     }
     .cta-banner .cta-row { justify-content: center; }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 0 3.5rem;
+      border-top: 1px solid var(--border-pink);
+      background: rgba(5, 2, 13, 0.85);
+      padding: 2.4rem 0 3.2rem;
       color: var(--muted);
       font-size: 0.88rem;
     }
@@ -642,57 +965,64 @@
       gap: 1rem;
     }
     footer a { color: var(--cyan); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    footer a:hover { color: var(--magenta); text-decoration: underline; }
 
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(2, 6, 23, 0.92);
+      z-index: 120;
+      background: rgba(5, 2, 14, 0.94);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 2rem;
+      padding: 1.5rem;
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
       max-width: 94vw;
       max-height: 88vh;
-      border-radius: 14px;
-      border: 1px solid var(--border-bright);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      border-radius: 12px;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 50px rgba(0, 240, 255, 0.4), 0 30px 90px rgba(0, 0, 0, 0.9);
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 980px) {
       .hero-grid, .split-2 { grid-template-columns: 1fr; }
-      .iso-stack { transform: rotateX(8deg) rotateY(-8deg); }
-      .iso-float-1, .iso-float-2, .iso-float-3 { display: none; }
+      .crt-rig { transform: none; }
+      .hud-top-right { display: none; }
+      .thumb-strip { grid-template-columns: repeat(3, 1fr); }
       .nav-links a:not(.nav-gh) { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="iso-bg" id="isoBg" aria-hidden="true"></div>
-  <div class="glow-orb orb-1" data-parallax="0.08" aria-hidden="true"></div>
-  <div class="glow-orb orb-2" data-parallax="-0.06" aria-hidden="true"></div>
-  <div class="glow-orb orb-3" data-parallax="0.05" aria-hidden="true"></div>
+  <!-- Neon Synthwave Horizon & Grid -->
+  <div class="synth-sky" aria-hidden="true"></div>
+  <div class="synth-sun" id="synthSun" aria-hidden="true"></div>
+  <div class="synth-grid-wrap" aria-hidden="true">
+    <div class="synth-grid" id="synthGrid"></div>
+  </div>
+
+  <!-- Retro BIOS Status Bar -->
+  <div class="bios-bar">
+    NEXT186_S_20K BIOS // CPU: <span class="ok">80186 @ 21.6 MHz</span> // RAM: <span class="ok">640K + 7168K LIM EMS 4.0 OK</span> // VIDEO: <span class="pink">HDMI 720P60</span> // AUDIO: <span class="ok">OPL3 + SB</span>
+  </div>
 
   <!-- Navigation -->
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#">
-        <span class="brand-chip">186</span>
+        <span class="brand-chip">80186</span>
         <span>Next186 · Tang Nano 20K</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#features">Architecture</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#resources">FPGA Stats</a>
+        <a href="#gallery">Screenshots</a>
+        <a href="#resources">FPGA Usage</a>
         <a href="#quickstart">Quick Start</a>
-        <a href="#wiring">Wiring &amp; DOS</a>
         <a class="nav-gh" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           GitHub Repo
@@ -702,125 +1032,224 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- ================= HERO WITH LIVE HARDWARE + SOFTWARE CAROUSEL ================= -->
     <section class="hero">
       <div class="container hero-grid">
+        <!-- Left Pitch & Neon Buttons -->
         <div>
           <div class="badges">
             <span class="badge"><span class="dot dot-cyan"></span>Gowin GW2AR-18C</span>
             <span class="badge"><span class="dot dot-green"></span>80186 @ 21.6 MHz</span>
-            <span class="badge"><span class="dot dot-amber"></span>8 MB SDRAM · 7 MB EMS</span>
-            <span class="badge"><span class="dot dot-purple"></span>HDMI 720p60 VGA/EGA/CGA</span>
-            <span class="badge"><span class="dot dot-rose"></span>OPL3 + Sound Blaster</span>
+            <span class="badge pink"><span class="dot dot-pink"></span>8 MB SDRAM · 7 MB EMS</span>
+            <span class="badge amber"><span class="dot dot-amber"></span>VGA / EGA / CGA · OPL3</span>
           </div>
 
           <h1>
-            <span class="gradient-text">Next186 SoC DOS PC</span><br>
-            for Sipeed Tang Nano 20K
+            <span class="neon-title">Pocket 80186 DOS PC</span><br>
+            on Sipeed Tang Nano 20K
           </h1>
 
           <p class="hero-desc">
-            An open-source, overclocked <strong>80186 retro PC FPGA core</strong> ported to the <strong>Sipeed Tang Nano 20K</strong>.
-            Features a custom 32-bit SDR SDRAM arbiter, <strong>7 MB Hardware LIM EMS 4.0</strong>, native <strong>VGA/EGA/CGA</strong> over 720p60 HDMI,
-            <strong>Yamaha OPL3 (AdLib) + Sound Blaster</strong> stereo audio, and plug-and-play <strong>USB Keyboard &amp; Mouse</strong> via
-            <strong>MiSTle FPGA Companion</strong> (Raspberry Pi Pico). Boots <strong>FreeDOS</strong> and runs <strong>Microsoft Windows 3.0</strong>,
-            <em>Wolfenstein 3D</em>, <em>Prince of Persia</em>, and <em>Chuck Yeager's AFT</em>.
+            A real, hardware-verified <strong>Next186 SoC DOS PC</strong> running on the <strong>Sipeed Tang Nano 20K FPGA</strong>.
+            Boots <strong>FreeDOS</strong> from MicroSD, runs <strong>Microsoft Windows 3.0</strong> with a USB mouse, and plays
+            <em>Wolfenstein 3D</em>, <em>Prince of Persia</em>, and <em>Chuck Yeager's Advanced Flight Trainer</em> on
+            <strong>720p60 HDMI</strong> with <strong>7 MB Hardware LIM EMS 4.0</strong> and <strong>Yamaha OPL3 + Sound Blaster</strong> audio.
           </p>
 
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-              Open GitHub Repository
+            <a class="btn btn-neon-pink" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K" target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub Repository
             </a>
-            <a class="btn btn-emerald" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K/releases/tag/v1.0.0" target="_blank" rel="noopener">
-              Download v1.0.0 Release
+            <a class="btn btn-neon-cyan" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K/releases/tag/v1.0.0" target="_blank" rel="noopener">
+              Download v1.0.0 (.fs + SD)
             </a>
-            <a class="btn btn-ghost" href="#quickstart">
-              Quick Start Guide ↓
+            <a class="btn btn-neon-ghost" href="#quickstart">
+              Setup Guide ↓
             </a>
           </div>
         </div>
 
-        <!-- Isometric 3D Parallax Showcase -->
-        <div class="iso-stage" id="isoStage">
-          <div class="iso-stack" id="isoStack">
-            <div class="iso-base-shadow"></div>
-            <div class="iso-plate">
-              <img src="images/hardware_setup.jpg" alt="Sipeed Tang Nano 20K FPGA with Raspberry Pi Pico MiSTle FPGA Companion and USB wireless keyboard/touchpad dongle">
+        <!-- Right Interactive 3D Isometric CRT Carousel (Board + Working OS & Games!) -->
+        <div class="carousel-stage" id="carouselStage" aria-label="Hardware and running software showcase">
+          <div class="crt-rig" id="crtRig">
+            <div class="hud-chip hud-top-right">
+              <strong>LIVE HARDWARE OUTPUT</strong>
+              HDMI 1280×720 @ 60 Hz
             </div>
-            <div class="iso-float iso-float-1">
-              <strong>21.6 MHz 80186</strong>
-              64.8 MHz 32-bit SDRAM
+
+            <div class="crt-bezel">
+              <div class="crt-topbar">
+                <div class="crt-leds">
+                  <span class="crt-led pwr" title="FPGA PLL Locked"></span>
+                  <span class="crt-led hdd" title="SD / Companion SPI"></span>
+                  <span class="crt-led ems" title="7MB LIM EMS Active"></span>
+                  <span id="crtChannel" style="margin-left:6px;">CH-01 // WINDOWS 3.0</span>
+                </div>
+                <span class="crt-mode-pill" id="crtMode">VGA 640×480 · 16c</span>
+              </div>
+
+              <div class="crt-screen" id="crtScreen">
+                <!-- Slide 0: Windows 3.0 running -->
+                <div class="carousel-slide active"
+                     data-channel="CH-01 // WINDOWS 3.0 REAL MODE"
+                     data-mode="VGA 640×480 · 16C"
+                     data-title="Microsoft Windows 3.0 (WIN /R + USB Mouse)"
+                     data-desc="Running smoothly in 8086/80186 Real Mode at 640×480 16-color VGA with wireless touchpad/mouse control.">
+                  <img src="images/windows_30.jpg" alt="Microsoft Windows 3.0 running on Sipeed Tang Nano 20K Next186 FPGA">
+                </div>
+
+                <!-- Slide 1: Hardware Board -->
+                <div class="carousel-slide"
+                     data-channel="CH-02 // PROTOTYPE HARDWARE"
+                     data-mode="GW2AR-18C + RP2040"
+                     data-title="Tang Nano 20K + Raspberry Pi Pico Companion"
+                     data-desc="Perfboard test rig with Tang Nano 20K, Pi Pico USB HID Companion, and 2.4 GHz keyboard + touchpad dongle.">
+                  <img src="images/hardware_setup.jpg" alt="Sipeed Tang Nano 20K and Raspberry Pi Pico Companion hardware setup">
+                </div>
+
+                <!-- Slide 2: Wolfenstein 3D -->
+                <div class="carousel-slide"
+                     data-channel="CH-03 // WOLFENSTEIN 3D"
+                     data-mode="VGA MODE 13H · 256C"
+                     data-title="Wolfenstein 3D @ 21.6 MHz"
+                     data-desc="Fast 256-color 320×200 raycasting gameplay with Yamaha OPL3 AdLib music and Sound Blaster effects.">
+                  <img src="images/wolfenstein_3d.jpg" alt="Wolfenstein 3D running on Tang Nano 20K Next186 DOS PC">
+                </div>
+
+                <!-- Slide 3: Chuck Yeager CGA 3D -->
+                <div class="carousel-slide"
+                     data-channel="CH-04 // CHUCK YEAGER'S AFT"
+                     data-mode="HW CGA 320×200 · 4C"
+                     data-title="Chuck Yeager's Advanced Flight Trainer (CGA 3D)"
+                     data-desc="Silky-smooth 3D polygon flight simulator rendered by our hardware CGA 0xB8000 odd/even bank unpacker.">
+                  <img src="images/chuck_yeager_aft.jpg" alt="Chuck Yeager's Advanced Flight Trainer 3D CGA graphics on Tang Nano 20K">
+                </div>
+
+                <!-- Slide 4: Prince of Persia -->
+                <div class="carousel-slide"
+                     data-channel="CH-05 // PRINCE OF PERSIA"
+                     data-mode="VGA 320×200 · OPL3"
+                     data-title="Prince of Persia on 720p60 HDMI"
+                     data-desc="Fluid animation and AdLib FM soundtrack running cleanly with the fixed 0x3DA CRTC vblank latch.">
+                  <img src="images/prince_of_persia.jpg" alt="Prince of Persia running on Tang Nano 20K FPGA DOS PC">
+                </div>
+
+                <!-- Slide 5: DosZip Commander -->
+                <div class="carousel-slide"
+                     data-channel="CH-06 // FREEDOS + DOSZIP"
+                     data-mode="TEXT 80×25 · MOUSE"
+                     data-title="FreeDOS + DosZip Commander (Auto-Boot)"
+                     data-desc="Pre-configured SD card image boots straight into DosZip Commander with CuteMouse & 7 MB Hardware EMS.">
+                  <img src="images/doszip_commander.jpg" alt="FreeDOS and DosZip Commander running on Tang Nano 20K">
+                </div>
+
+                <div class="crt-flash" id="crtFlash"></div>
+                <button class="c-arrow c-prev" id="prevBtn" type="button" aria-label="Previous slide">‹</button>
+                <button class="c-arrow c-next" id="nextBtn" type="button" aria-label="Next slide">›</button>
+              </div>
+
+              <div class="crt-caption-bar">
+                <div>
+                  <div class="crt-caption-title" id="crtTitle">Microsoft Windows 3.0 (WIN /R + USB Mouse)</div>
+                  <div class="crt-caption-desc" id="crtDesc">Running smoothly in 8086/80186 Real Mode at 640×480 16-color VGA with wireless touchpad/mouse control.</div>
+                </div>
+                <div class="crt-counter" id="crtCounter">01 / 06</div>
+              </div>
+
+              <div class="crt-progress-track">
+                <div class="crt-progress-fill" id="crtProgress"></div>
+              </div>
             </div>
-            <div class="iso-float iso-float-2">
-              <strong>7 MB LIM EMS 4.0</strong>
-              Zero-Copy HW Mapper
-            </div>
-            <div class="iso-float iso-float-3">
-              <strong>RP2040 Companion</strong>
-              USB Keyboard + Mouse
-            </div>
+          </div>
+
+          <!-- Instant Thumbnail Strip showing BOTH Hardware & Live Software -->
+          <div class="thumb-strip" role="tablist" aria-label="Select showcase slide">
+            <button class="thumb-btn active" type="button" data-idx="0">
+              <img src="images/windows_30.jpg" alt="Windows 3.0 thumbnail">
+              <span class="thumb-label">01 Win 3.0</span>
+            </button>
+            <button class="thumb-btn" type="button" data-idx="1">
+              <img src="images/hardware_setup.jpg" alt="Hardware board thumbnail">
+              <span class="thumb-label">02 PCB Rig</span>
+            </button>
+            <button class="thumb-btn" type="button" data-idx="2">
+              <img src="images/wolfenstein_3d.jpg" alt="Wolfenstein 3D thumbnail">
+              <span class="thumb-label">03 Wolf 3D</span>
+            </button>
+            <button class="thumb-btn" type="button" data-idx="3">
+              <img src="images/chuck_yeager_aft.jpg" alt="Chuck Yeager CGA thumbnail">
+              <span class="thumb-label">04 CGA 3D</span>
+            </button>
+            <button class="thumb-btn" type="button" data-idx="4">
+              <img src="images/prince_of_persia.jpg" alt="Prince of Persia thumbnail">
+              <span class="thumb-label">05 Prince</span>
+            </button>
+            <button class="thumb-btn" type="button" data-idx="5">
+              <img src="images/doszip_commander.jpg" alt="DosZip Commander thumbnail">
+              <span class="thumb-label">06 FreeDOS</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Architecture & Features -->
+    <!-- ================= ARCHITECTURE & FEATURES ================= -->
     <section id="features">
       <div class="container">
-        <span class="section-kicker">Hardware Engineering</span>
-        <h2 class="section-title">What's Inside the Tang Nano 20K Port</h2>
+        <span class="section-kicker">// SYS_ARCHITECTURE.VERILOG</span>
+        <h2 class="section-title">Custom Hardware Engineering for Tang Nano 20K</h2>
         <p class="section-sub">
-          Ported from <strong>@hi631</strong>'s Tang Nano 9K PSRAM baseline and <strong>Nicolae Dumitrache</strong>'s OpenCores Next186 core to the GW2AR-18C's internal 32-bit SDR SDRAM with major hardware upgrades.
+          Unlike the Tang Nano 9K (which uses serial PSRAM), the <strong>Tang Nano 20K (`GW2AR-LV18QN88C8/I7`)</strong> packs an internal 32-bit SDR SDRAM and 2.4× more logic — enabling major speed, memory, video, and audio upgrades.
         </p>
 
         <div class="cards-grid">
           <article class="card tilt-card">
-            <div class="card-icon">⚡</div>
+            <span class="card-tag">[01 // CLOCK &amp; CPU]</span>
             <h3>Overclocked 80186 @ 21.6 MHz</h3>
-            <p>Dedicated PLL drives the internal <code>2M × 32-bit</code> SDR SDRAM at <code>64.8 MHz</code> and clocks the Next186 CPU &amp; system bus at <code>21.6 MHz</code> — delivering fast 286/386SX-class real-mode performance.</p>
+            <p>Dedicated Gowin rPLL drives the internal <code>2M × 32-bit</code> SDR SDRAM at <code>64.8 MHz</code> and clocks the Next186 CPU &amp; system bus at <code>21.6 MHz</code> — delivering fast 286/386SX-class real-mode DOS speed.</p>
           </article>
 
           <article class="card tilt-card">
-            <div class="card-icon">🧠</div>
-            <h3>8 MB SDRAM &amp; 7 MB Hardware EMS 4.0</h3>
-            <p>Includes a custom 16-entry Gray-coded asynchronous Write Buffer (<code>mem_controller.v</code>) plus a hardware LIM EMS 4.0 page-frame mapper (<code>ems_map.v</code>, ports <code>0x260–0x268</code>) with <code>NEXTEMS.SYS</code>.</p>
+            <span class="card-tag">[02 // MEMORY &amp; EMS 4.0]</span>
+            <h3>8 MB SDRAM + 7 MB Hardware EMS</h3>
+            <p>Single-owner SDRAM arbiter with a 16-entry Gray-coded Write Buffer (<code>mem_controller.v</code>) and zero-copy Hardware LIM EMS 4.0 mapper (<code>ems_map.v</code>, ports <code>0x260–0x268</code>) powered by <code>NEXTEMS.SYS</code>.</p>
           </article>
 
           <article class="card tilt-card">
-            <div class="card-icon">🖥️</div>
-            <h3>HDMI 720p60: VGA, EGA &amp; Hardware CGA</h3>
-            <p>Scan-doubled digital <code>1280×720@60Hz</code> video with fixed CRTC vertical blanking latch (<code>0x3DA</code> bit 3), Windows 3.0 planar EGA/VGA bit-mask fix, and full hardware CGA modes (<code>04h/05h/06h</code> at <code>0xB8000</code>).</p>
+            <span class="card-tag">[03 // VIDEO PIPELINE]</span>
+            <h3>HDMI 720p60: VGA, EGA &amp; CGA</h3>
+            <p>Rock-solid <code>1280×720@60Hz</code> digital output with fixed CRTC vertical retrace latch (<code>0x3DA</code> bit 3), Windows 3.0 planar EGA/VGA bit-mask fix, and native hardware CGA modes (<code>04h/05h/06h</code> at <code>0xB8000</code>).</p>
           </article>
 
           <article class="card tilt-card">
-            <div class="card-icon">🎵</div>
-            <h3>OPL3 FM, Sound Blaster &amp; Deep FIFO</h3>
-            <p>2048-sample circular audio FIFO (<code>soundwave.v</code>) for Sound Blaster / Disney Sound Source / Covox playback alongside hardware Yamaha YMF262 (OPL3 / AdLib) FM synthesis and PC Speaker via stereo PDM DAC.</p>
+            <span class="card-tag">[04 // STEREO AUDIO]</span>
+            <h3>Yamaha OPL3 + Sound Blaster</h3>
+            <p>2048-sample deep circular audio FIFO (<code>soundwave.v</code>) for digitized Sound Blaster / DSS / Covox effects alongside hardware Yamaha YMF262 (OPL3 / AdLib) FM synthesis and PC Speaker with anti-pop PDM DAC.</p>
           </article>
 
           <article class="card tilt-card">
-            <div class="card-icon">⌨️</div>
-            <h3>USB Keyboard &amp; Mouse (FPGA Companion)</h3>
-            <p>Built-in MiSTle FPGA Companion SPI slave (<code>mcu_spi.v</code>, <code>hid_pc.v</code>) with 8042 hardware Set-2 → Set-1 scancode translation (<code>SETKBD 1/0</code>) for Windows 3.0 and direct <code>INT 09h</code> DOS games.</p>
+            <span class="card-tag">[05 // USB HID COMPANION]</span>
+            <h3>USB Keyboard &amp; Mouse over SPI</h3>
+            <p>MiSTle FPGA Companion SPI slave (<code>mcu_spi.v</code>, <code>hid_pc.v</code>) for Raspberry Pi Pico / M0S Dock / ESP32-S2, plus hardware 8042 Set-2 → Set-1 scancode translation (<code>SETKBD 1/0</code>) for Windows 3.0 and games.</p>
           </article>
 
           <article class="card tilt-card">
-            <div class="card-icon">💾</div>
-            <h3>Embedded Block ROM BIOS &amp; FreeDOS</h3>
-            <p>The 8 KB <code>BIOS_Next186</code> is stored directly inside FPGA Block ROM (<code>Gowin_pROM_bios</code>) and shadowed to SDRAM on reset. Boot straight into FreeDOS and DosZip Commander from any SDHC card.</p>
+            <span class="card-tag">[06 // INSTANT BOOT]</span>
+            <h3>FPGA Block ROM BIOS &amp; FreeDOS</h3>
+            <p>The 8 KB <code>BIOS_Next186</code> is embedded directly inside FPGA Block ROM (<code>Gowin_pROM_bios</code>) and shadowed to SDRAM on reset — booting FreeDOS &amp; DosZip Commander from any 1 GB–32 GB SDHC card.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Gallery -->
+    <!-- ================= FULL GALLERY ================= -->
     <section id="gallery">
       <div class="container">
-        <span class="section-kicker">Running on Real Silicon</span>
-        <h2 class="section-title">Hardware &amp; Software Showcase</h2>
+        <span class="section-kicker">// REAL_SILICON_PROOF</span>
+        <h2 class="section-title">All Hardware &amp; HDMI Captures</h2>
         <p class="section-sub">
-          Captured directly from the Tang Nano 20K HDMI 720p60 output. Click any screenshot to inspect full resolution.
+          Unedited photos of the prototype carrier board and real HDMI 720p60 output. Click any card to view full 1600px resolution.
         </p>
 
         <div class="gallery-grid">
@@ -829,8 +1258,8 @@
               <img src="images/hardware_setup.jpg" alt="Sipeed Tang Nano 20K and Raspberry Pi Pico Companion prototype board" loading="lazy">
             </div>
             <figcaption class="shot-body">
-              <h3>Tang Nano 20K + RP2040 Companion</h3>
-              <p>Perfboard rig with Tang Nano 20K, Raspberry Pi Pico running MiSTle FPGA Companion, and a 2.4 GHz wireless keyboard + touchpad dongle. (Heatsink is optional — chip runs ~45–50 °C.)</p>
+              <h3>Prototype Board (Tang Nano 20K + Pico)</h3>
+              <p>Perfboard rig combining Sipeed Tang Nano 20K, Raspberry Pi Pico (MiSTle FPGA Companion), and a USB 2.4 GHz wireless keyboard/touchpad receiver. (Heatsink is optional — chip runs ~45–50 °C.)</p>
             </figcaption>
           </figure>
 
@@ -839,8 +1268,8 @@
               <img src="images/windows_30.jpg" alt="Microsoft Windows 3.0 running in Real Mode on Next186 Tang Nano 20K" loading="lazy">
             </div>
             <figcaption class="shot-body">
-              <h3>Microsoft Windows 3.0 (Real Mode)</h3>
-              <p>Running <code>WIN /R</code> in 640×480 16-color planar VGA mode with smooth USB mouse control and accessories.</p>
+              <h3>Microsoft Windows 3.0 (<code>WIN /R</code>)</h3>
+              <p>Windows 3.0 running in 8086/80186 Real Mode at 640×480 16-color planar VGA with full USB mouse/touchpad support.</p>
             </figcaption>
           </figure>
 
@@ -850,7 +1279,7 @@
             </div>
             <figcaption class="shot-body">
               <h3>Wolfenstein 3D (VGA Mode 13h)</h3>
-              <p>Smooth 256-color 320×200 gameplay at 21.6 MHz with AdLib/OPL3 music and Sound Blaster effects.</p>
+              <p>256-color 320×200 action at 21.6 MHz with hardware Set-1 keyboard translation (<code>SETKBD 1</code>) and OPL3 + Sound Blaster audio.</p>
             </figcaption>
           </figure>
 
@@ -860,7 +1289,7 @@
             </div>
             <figcaption class="shot-body">
               <h3>Chuck Yeager's AFT (Hardware CGA 3D)</h3>
-              <p>Fast 3D polygon flight simulator rendered natively via the hardware CGA odd/even bank unpacker (<code>0xB8000</code>).</p>
+              <p>3D polygon flight simulator running at high framerate in hardware-emulated 4-color CGA mode (<code>0xB8000</code> odd/even banks).</p>
             </figcaption>
           </figure>
 
@@ -869,8 +1298,8 @@
               <img src="images/prince_of_persia.jpg" alt="Prince of Persia DOS game on Next186 FPGA PC" loading="lazy">
             </div>
             <figcaption class="shot-body">
-              <h3>Prince of Persia (VGA + OPL3)</h3>
-              <p>Fluid animation on HDMI 720p60 output thanks to the fixed CRTC vertical blanking register (<code>0x3DA</code> bit 3).</p>
+              <h3>Prince of Persia (720p60 HDMI)</h3>
+              <p>Classic VGA graphics and Yamaha OPL3 / AdLib FM music output directly over digital HDMI.</p>
             </figcaption>
           </figure>
 
@@ -879,21 +1308,21 @@
               <img src="images/doszip_commander.jpg" alt="DosZip Commander file manager on FreeDOS Tang Nano 20K" loading="lazy">
             </div>
             <figcaption class="shot-body">
-              <h3>DosZip Commander (Auto-Start)</h3>
-              <p>Fast dual-pane DOS file manager with mouse support, pre-configured to launch automatically on boot in <code>FDOS-128M.zip</code>.</p>
+              <h3>DosZip Commander (Auto-Starts on Boot)</h3>
+              <p>Dual-pane DOS file manager pre-configured in <code>AUTOEXEC.BAT</code> inside <code>FDOS-128M.zip</code> alongside Dos Navigator (<code>DN</code>) and VGA/Mouse tests.</p>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- FPGA Resource Utilization -->
+    <!-- ================= FPGA RESOURCE UTILIZATION ================= -->
     <section id="resources">
       <div class="container">
-        <span class="section-kicker">Gowin EDA Synthesis Report</span>
+        <span class="section-kicker">// GOWIN_PNR_REPORT</span>
         <h2 class="section-title">FPGA Resource Utilization (GW2AR-LV18QN88C8/I7)</h2>
         <p class="section-sub">
-          Synthesized and placed-and-routed with <strong>Gowin EDA V1.9.11.03 Education x64</strong> — leaving plenty of logic and BRAM headroom for future peripherals.
+          Synthesized with <strong>Gowin EDA V1.9.11.03 Education x64</strong> — zero unintended latches and ~38% logic slice headroom remaining.
         </p>
 
         <div class="res-panel">
@@ -913,7 +1342,7 @@
                 <span class="res-val">3,020 / 15,915 (19%)</span>
               </div>
               <div class="bar-track"><div class="bar-fill" style="width: 19%"></div></div>
-              <div class="res-note">2,957 Logic FF + 63 I/O FF · <strong>0 Latches</strong></div>
+              <div class="res-note">2,957 Logic FF + 63 I/O FF · <strong>Latches: 0</strong></div>
             </div>
 
             <div>
@@ -921,26 +1350,26 @@
                 <span class="res-name">Block SRAM (BSRAM)</span>
                 <span class="res-val">26 / 46 (57%)</span>
               </div>
-              <div class="bar-track"><div class="bar-fill bar-purple" style="width: 57%"></div></div>
+              <div class="bar-track"><div class="bar-fill bar-pink" style="width: 57%"></div></div>
               <div class="res-note">6 SP + 9 SDPB + 1 SDPX9B + 4 DPB + 6 pROM</div>
             </div>
 
             <div>
               <div class="res-item-head">
-                <span class="res-name">Configurable Logic Slices (CLS)</span>
+                <span class="res-name">Configurable Logic Slices</span>
                 <span class="res-val">6,371 / 10,368 (62%)</span>
               </div>
-              <div class="bar-track"><div class="bar-fill bar-purple" style="width: 62%"></div></div>
-              <div class="res-note">~38% slice headroom available</div>
+              <div class="bar-track"><div class="bar-fill bar-pink" style="width: 62%"></div></div>
+              <div class="res-note">38% free slices for custom ISA/DMA peripherals</div>
             </div>
 
             <div>
               <div class="res-item-head">
-                <span class="res-name">DSP Slices (MULT18X18 / 36X36)</span>
+                <span class="res-name">DSP (MULT18X18 / 36X36)</span>
                 <span class="res-val">2.5 / 24 (11%)</span>
               </div>
               <div class="bar-track"><div class="bar-fill bar-amber" style="width: 11%"></div></div>
-              <div class="res-note">1× MULT18X18 (80186 ALU / OPL3) + 1× MULT36X36 (DSP32)</div>
+              <div class="res-note">1× MULT18X18 (80186 ALU/OPL3) + 1× MULT36X36 (DSP32)</div>
             </div>
 
             <div>
@@ -949,64 +1378,63 @@
                 <span class="res-val">34 / 66 (52%)</span>
               </div>
               <div class="bar-track"><div class="bar-fill bar-amber" style="width: 52%"></div></div>
-              <div class="res-note">HDMI LVDS, MicroSD SPI, Companion SPI, Audio PDM, UART</div>
+              <div class="res-note">HDMI LVDS, TF SPI, Companion SPI, Stereo PDM, UART</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Start & Wiring -->
+    <!-- ================= QUICK START & WIRING ================= -->
     <section id="quickstart">
       <div class="container">
-        <span class="section-kicker">No Verilog Compilation Needed</span>
-        <h2 class="section-title">Quick Start in 3 Steps</h2>
+        <span class="section-kicker">// C:\AUTOEXEC.BAT</span>
+        <h2 class="section-title">Quick Start, DOS Commands &amp; Companion Wiring</h2>
         <p class="section-sub">
-          Pre-built binaries (<code>Next186_S_20K.fs</code>, <code>FDOS-128M.zip</code>, and <code>fpga_companion.uf2</code>) are ready to flash from the GitHub Releases tab.
+          No Verilog compilation required — download <code>Next186_S_20K.fs</code>, <code>FDOS-128M.zip</code>, and <code>fpga_companion.uf2</code> from GitHub Releases and boot in minutes.
         </p>
 
         <div class="split-2">
-          <div class="terminal">
-            <div class="terminal-bar">
-              <span class="t-dot" style="background:#ef4444"></span>
-              <span class="t-dot" style="background:#f59e0b"></span>
-              <span class="t-dot" style="background:#22c55e"></span>
-              <span>Flash Bitstream &amp; MicroSD Image</span>
+          <div class="dos-box">
+            <div class="dos-bar">
+              <span>C:\NEXT186&gt; FLASH_AND_COMMANDS.SH</span>
+              <span>[READY]</span>
             </div>
-            <pre><span class="cm"># 1. Flash FPGA permanently to SPI Flash (or use flash_fpga.bat)</span>
-<span class="kw">openFPGALoader</span> -b tangnano20k -f impl/pnr/Next186_S_20K.fs
+            <pre><span class="cm"># 1. Write bitstream permanently to Tang Nano 20K SPI Flash</span>
+<span class="kw">openFPGALoader</span> <span class="arg">-b tangnano20k -f</span> impl/pnr/Next186_S_20K.fs
 
-<span class="cm"># 2. Write bootable 128 MB FreeDOS FAT16 image (or use flash_sd.bat)</span>
+<span class="cm"># 2. Flash bootable 128 MB FreeDOS FAT16 SD image (or run flash_sd.bat)</span>
 <span class="kw">sudo dd</span> if=FDOS-128M.img of=/dev/sdX bs=1M status=progress conv=fsync
 
-<span class="cm"># 3. Flash Raspberry Pi Pico Companion (hold BOOTSEL -> RPI-RP2)</span>
-cp fpga_companion.uf2 /media/$USER/RPI-RP2/
+<span class="cm"># 3. Copy Companion UF2 to Raspberry Pi Pico (BOOTSEL mode)</span>
+<span class="kw">cp</span> fpga_companion.uf2 /media/$USER/RPI-RP2/
 
-<span class="cm"># 4. Essential DOS commands on Next186:</span>
-<span class="kw">CTMOUSE</span>      <span class="cm"># Re-init PS/2/USB mouse driver (INT 33h)</span>
-<span class="kw">SETKBD 1</span>     <span class="cm"># Enable HW Set-1 scancodes (Windows 3.0 / games)</span>
-<span class="kw">SETKBD 0</span>     <span class="cm"># Restore native Set-2 scancodes for DOS</span>
-<span class="kw">EMS_ON</span> / <span class="kw">OFF</span> <span class="cm"># Toggle 7 MB Hardware LIM EMS 4.0</span></pre>
+<span class="cm"># 4. Essential DOS utilities included on FDOS-128M.zip:</span>
+<span class="kw">DZ</span> / <span class="kw">DN</span>      <span class="cm"># DosZip (auto-starts on boot) &amp; Dos Navigator</span>
+<span class="kw">CTMOUSE</span>      <span class="cm"># Re-init USB/PS2 mouse if plugged in after boot</span>
+<span class="kw">SETKBD</span> <span class="arg">1</span>     <span class="cm"># Enable HW Set-1 scancodes (Windows 3.0 / games)</span>
+<span class="kw">SETKBD</span> <span class="arg">0</span>     <span class="cm"># Restore native Set-2 mode after exiting to DOS</span>
+<span class="kw">EMS_ON</span> / <span class="kw">OFF</span> <span class="cm"># Switch 7 MB Hardware LIM EMS 4.0 (NEXTEMS.SYS)</span></pre>
           </div>
 
-          <div id="wiring" class="table-wrap">
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>SPI Signal</th>
+                  <th>SPI / Audio Line</th>
                   <th>Tang Nano 20K</th>
                   <th>Pi Pico (RP2040)</th>
-                  <th>M0S Dock</th>
+                  <th>M0S Dock (BL616)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td><code>mcu_spi_csn</code></td><td><strong>Pin 56</strong></td><td>GP17 (Pin 22)</td><td>GPIO 12</td></tr>
-                <tr><td><code>mcu_spi_sck</code></td><td><strong>Pin 54</strong></td><td>GP18 (Pin 24)</td><td>GPIO 13</td></tr>
-                <tr><td><code>mcu_spi_mosi</code></td><td><strong>Pin 41</strong></td><td>GP19 (Pin 25)</td><td>GPIO 11</td></tr>
-                <tr><td><code>mcu_spi_miso</code></td><td><strong>Pin 42</strong></td><td>GP16 (Pin 21)</td><td>GPIO 10</td></tr>
-                <tr><td><code>mcu_spi_irq</code></td><td><strong>Pin 51</strong></td><td>GP22 (Pin 29)</td><td>GPIO 14</td></tr>
+                <tr><td><code>mcu_spi_csn</code></td><td><strong>Pin 56</strong></td><td>GP17 (Phys 22)</td><td>GPIO 12</td></tr>
+                <tr><td><code>mcu_spi_sck</code></td><td><strong>Pin 54</strong></td><td>GP18 (Phys 24)</td><td>GPIO 13</td></tr>
+                <tr><td><code>mcu_spi_mosi</code></td><td><strong>Pin 41</strong></td><td>GP19 (Phys 25)</td><td>GPIO 11</td></tr>
+                <tr><td><code>mcu_spi_miso</code></td><td><strong>Pin 42</strong></td><td>GP16 (Phys 21)</td><td>GPIO 10</td></tr>
+                <tr><td><code>mcu_spi_irq</code></td><td><strong>Pin 51</strong></td><td>GP22 (Phys 29)</td><td>GPIO 14</td></tr>
                 <tr><td><code>GND</code> / <code>5V</code></td><td><strong>GND / 5V</strong></td><td>GND / VBUS</td><td>GND / 5V</td></tr>
-                <tr><td><code>sigma_l / r</code></td><td><strong>Pin 29 / 30</strong></td><td colspan="2">Stereo 1-bit PDM Audio (RC filter)</td></tr>
+                <tr><td><code>sigma_l / r</code></td><td><strong>Pin 29 / 30</strong></td><td colspan="2">Stereo 1-Bit PDM Audio Out (RC filter)</td></tr>
               </tbody>
             </table>
           </div>
@@ -1014,23 +1442,23 @@ cp fpga_companion.uf2 /media/$USER/RPI-RP2/
       </div>
     </section>
 
-    <!-- Bottom CTA -->
+    <!-- ================= BOTTOM CTA ================= -->
     <section>
       <div class="container">
         <div class="cta-banner">
-          <h2>Ready to Build Your Own Pocket 80186 DOS PC?</h2>
+          <h2>Star, Flash &amp; Hack the Next186 Tang Nano 20K Core</h2>
           <p>
-            Grab the ready-to-flash bitstream, FreeDOS SD card image, RP2040 Companion firmware, full pinout tables, and complete Verilog source code on GitHub. Contributions and PRs are welcome!
+            Full Verilog HDL source code, pre-built Gowin bitstream, legal FreeDOS SD card image, wiring diagrams, and open engineering notes are all hosted on GitHub.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K" target="_blank" rel="noopener">
-              Star &amp; Explore on GitHub →
+            <a class="btn btn-neon-pink" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K" target="_blank" rel="noopener">
+              Open GitHub Repository →
             </a>
-            <a class="btn btn-emerald" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K/releases/latest" target="_blank" rel="noopener">
-              Download Pre-Built Binaries
+            <a class="btn btn-neon-cyan" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K/releases/latest" target="_blank" rel="noopener">
+              Download Latest Release
             </a>
-            <a class="btn btn-ghost" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K#readme" target="_blank" rel="noopener">
-              Full Documentation &amp; Known Issues
+            <a class="btn btn-neon-ghost" href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K#readme" target="_blank" rel="noopener">
+              Read Full Technical README
             </a>
           </div>
         </div>
@@ -1042,71 +1470,141 @@ cp fpga_companion.uf2 /media/$USER/RPI-RP2/
     <div class="container footer-inner">
       <div>
         <strong>Next186_S_20K</strong> by <a href="https://github.com/PaulStetsun" target="_blank" rel="noopener">Paul Stetsun</a> ·
-        Based on <a href="https://opencores.org/projects/next186" target="_blank" rel="noopener">Nicolae Dumitrache's Next186</a>,
+        Built upon <a href="https://opencores.org/projects/next186" target="_blank" rel="noopener">Nicolae Dumitrache's Next186</a>,
         <a href="https://github.com/hi631/tang-nano-9K/tree/master/DOS/Next186_S" target="_blank" rel="noopener">@hi631's 9K Port</a>,
         <a href="https://github.com/nand2mario/sdram-tang-nano-20k" target="_blank" rel="noopener">nand2mario's SDRAM</a>, and
         <a href="https://github.com/MiSTle-Dev/FPGA-Companion" target="_blank" rel="noopener">MiSTle FPGA Companion</a>.
       </div>
       <div>
-        <a href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K" target="_blank" rel="noopener">GitHub Repo</a> ·
         <a href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K/releases" target="_blank" rel="noopener">Releases</a> ·
         <a href="sitemap.xml">Sitemap</a>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
+  <!-- Fullscreen Image Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
-    <img src="" alt="Full resolution screenshot" id="lightboxImg">
+    <img src="" alt="Full resolution capture" id="lightboxImg">
   </div>
 
   <script>
     (function () {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const isoBg = document.getElementById('isoBg');
-      const orbs = document.querySelectorAll('[data-parallax]');
-      const isoStage = document.getElementById('isoStage');
-      const isoStack = document.getElementById('isoStack');
 
+      /* ---------- 1. Hero CRT Showcase Carousel ---------- */
+      const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+      const thumbs = Array.from(document.querySelectorAll('.thumb-btn'));
+      const crtChannel = document.getElementById('crtChannel');
+      const crtMode = document.getElementById('crtMode');
+      const crtTitle = document.getElementById('crtTitle');
+      const crtDesc = document.getElementById('crtDesc');
+      const crtCounter = document.getElementById('crtCounter');
+      const crtFlash = document.getElementById('crtFlash');
+      const crtProgress = document.getElementById('crtProgress');
+      const stage = document.getElementById('carouselStage');
+      const rig = document.getElementById('crtRig');
+
+      const INTERVAL_MS = 4500;
+      let current = 0;
+      let paused = false;
+      let startTs = performance.now();
+
+      function goToSlide(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        thumbs.forEach((t, i) => t.classList.toggle('active', i === current));
+
+        const active = slides[current];
+        crtChannel.textContent = active.dataset.channel;
+        crtMode.textContent = active.dataset.mode;
+        crtTitle.textContent = active.dataset.title;
+        crtDesc.textContent = active.dataset.desc;
+        crtCounter.textContent = `0${current + 1} / 0${slides.length}`;
+
+        if (!reduced && crtFlash) {
+          crtFlash.classList.add('fire');
+          setTimeout(() => crtFlash.classList.remove('fire'), 140);
+        }
+        startTs = performance.now();
+        if (crtProgress) crtProgress.style.width = '0%';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToSlide(current - 1);
+      });
+      document.getElementById('nextBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToSlide(current + 1);
+      });
+      thumbs.forEach(btn => {
+        btn.addEventListener('click', () => goToSlide(parseInt(btn.dataset.idx, 10)));
+      });
+
+      // Touch swipe support on mobile
+      let touchStartX = 0;
+      const screenEl = document.getElementById('crtScreen');
+      screenEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      screenEl.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 40) goToSlide(dx < 0 ? current + 1 : current - 1);
+      }, { passive: true });
+
+      stage.addEventListener('mouseenter', () => { paused = true; });
+      stage.addEventListener('mouseleave', () => {
+        paused = false;
+        startTs = performance.now();
+      });
+
+      function tickCarousel(now) {
+        if (!paused) {
+          const elapsed = now - startTs;
+          const pct = Math.min(100, (elapsed / INTERVAL_MS) * 100);
+          if (crtProgress) crtProgress.style.width = pct + '%';
+          if (elapsed >= INTERVAL_MS) {
+            goToSlide(current + 1);
+          }
+        }
+        requestAnimationFrame(tickCarousel);
+      }
+      requestAnimationFrame(tickCarousel);
+
+      /* ---------- 2. Neon Synthwave Parallax & Isometric 3D Tilt ---------- */
       if (!reduced) {
-        // Scroll parallax for isometric grid & glowing orbs
-        let ticking = false;
+        const synthGrid = document.getElementById('synthGrid');
+        const synthSun = document.getElementById('synthSun');
+        let scrollTick = false;
+
         window.addEventListener('scroll', () => {
-          if (ticking) return;
-          ticking = true;
+          if (scrollTick) return;
+          scrollTick = true;
           requestAnimationFrame(() => {
             const y = window.scrollY;
-            if (isoBg) isoBg.style.transform = `translate3d(0, ${y * -0.07}px, 0)`;
-            orbs.forEach(el => {
-              const speed = parseFloat(el.dataset.parallax || '0.05');
-              el.style.transform = `translate3d(0, ${y * speed}px, 0)`;
-            });
-            ticking = false;
+            if (synthGrid) synthGrid.style.backgroundPosition = `0px ${y * 0.35}px`;
+            if (synthSun) synthSun.style.transform = `translate3d(0, ${y * 0.12}px, 0)`;
+            scrollTick = false;
           });
         }, { passive: true });
 
-        // Interactive 3D isometric mouse parallax on hero showcase
-        if (isoStage && isoStack) {
-          isoStage.addEventListener('mousemove', (e) => {
-            const r = isoStage.getBoundingClientRect();
+        if (stage && rig && window.innerWidth > 980) {
+          stage.addEventListener('mousemove', (e) => {
+            const r = stage.getBoundingClientRect();
             const nx = (e.clientX - r.left) / r.width - 0.5;
             const ny = (e.clientY - r.top) / r.height - 0.5;
-            const rotX = 16 - ny * 18;
-            const rotY = -18 + nx * 22;
-            isoStack.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(2deg)`;
+            rig.style.transform = `rotateX(${6 - ny * 11}deg) rotateY(${-10 + nx * 14}deg)`;
           });
-          isoStage.addEventListener('mouseleave', () => {
-            isoStack.style.transform = 'rotateX(16deg) rotateY(-18deg) rotateZ(2deg)';
+          stage.addEventListener('mouseleave', () => {
+            rig.style.transform = 'rotateX(6deg) rotateY(-10deg)';
           });
         }
 
-        // Subtle 3D tilt on feature cards
         document.querySelectorAll('.tilt-card').forEach(card => {
           card.addEventListener('mousemove', (e) => {
             const r = card.getBoundingClientRect();
             const nx = (e.clientX - r.left) / r.width - 0.5;
             const ny = (e.clientY - r.top) / r.height - 0.5;
-            card.style.transform = `perspective(900px) rotateX(${-ny * 8}deg) rotateY(${nx * 8}deg) translateY(-4px)`;
+            card.style.transform = `perspective(900px) rotateX(${-ny * 7}deg) rotateY(${nx * 7}deg) translateY(-3px)`;
           });
           card.addEventListener('mouseleave', () => {
             card.style.transform = '';
@@ -1114,18 +1612,24 @@ cp fpga_companion.uf2 /media/$USER/RPI-RP2/
         });
       }
 
-      // Lightbox preview for gallery screenshots
+      /* ---------- 3. Lightbox Modal (for both Carousel & Gallery) ---------- */
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lightboxImg');
+      function openLightbox(src) {
+        lbImg.src = src;
+        lb.classList.add('open');
+      }
       document.querySelectorAll('.shot').forEach(shot => {
-        shot.addEventListener('click', () => {
-          lbImg.src = shot.dataset.full;
-          lb.classList.add('open');
-        });
+        shot.addEventListener('click', () => openLightbox(shot.dataset.full));
+      });
+      document.querySelectorAll('.carousel-slide img').forEach(img => {
+        img.addEventListener('click', () => openLightbox(img.getAttribute('src')));
       });
       lb.addEventListener('click', () => lb.classList.remove('open'));
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowRight' && !lb.classList.contains('open')) goToSlide(current + 1);
+        if (e.key === 'ArrowLeft' && !lb.classList.contains('open')) goToSlide(current - 1);
       });
     })();
   </script>
