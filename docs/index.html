@@ -1323,31 +1323,13 @@
         <div class="ai-disclaimer">
           <div class="ai-disclaimer-head">
             <span class="ai-pill">⚠ EXPERIMENTAL HDL DISCLAIMER</span>
-            <h2>AI-Assisted FPGA Port &amp; 1-Month Hardware Experiment</h2>
+            <h2>Hobbyist &amp; AI-Assisted FPGA Port</h2>
           </div>
           <p>
-            I bought a <strong>Sipeed Tang Nano 20K</strong> specifically to run the <strong>Next186 DOS PC</strong> core — only to discover it had only been ported to the Tang Nano 9K.
-            Beyond getting a pocket retro PC running, <strong>my personal goal was to test whether modern AI assistants — given enough human persistence — could actually handle complex Verilog, 32-bit SDR SDRAM state machines, and FPGA timing closure</strong>.
+            <strong>Please note:</strong> I am not a professional FPGA engineer or Verilog expert — I built this Tang Nano 20K port myself as a hobby experiment with the help of AI assistants, testing hundreds of builds on real hardware until FreeDOS, Windows 3.0, and classic DOS games ran reliably.
           </p>
           <p>
-            Starting with zero prior knowledge of Verilog (and only a basic understanding of x86 internals), I spent a full month building and debugging hundreds of bitstreams on real hardware using <strong>only free-tier access to AI models</strong>:
-          </p>
-          <div class="ai-phases">
-            <div class="ai-phase">
-              <strong>PHASE 1 // CLAUDE</strong>
-              Initial Verilog port across free-tier message limits until the first GW2AR-18C bitstream synthesized (which immediately froze on hardware).
-            </div>
-            <div class="ai-phase">
-              <strong>PHASE 2 // CLAUDE + CHATGPT + GROK</strong>
-              Days of step-by-step hardware bring-up to fix the VGA pipeline and SDR SDRAM arbiter until FreeDOS booted reliably.
-            </div>
-            <div class="ai-phase">
-              <strong>PHASE 3 // GEMINI + CLAUDE</strong>
-              Adding 7 MB Hardware LIM EMS 4.0, hardware CGA graphics, the 2048-sample OPL3/Sound Blaster FIFO, RP2040 USB HID Companion, and Windows 3.0 fixes.
-            </div>
-          </div>
-          <p>
-            <strong>Please note:</strong> Because the glue logic, bus adapters, and workarounds were iterated with AI assistance, edge-case bugs or non-standard HDL practices may still exist (see <a href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K#-known-issues-limitations--open-questions" target="_blank" rel="noopener" style="color:var(--cyan);">Known Issues on GitHub</a>). Use at your own risk — and pull requests from experienced FPGA engineers are very welcome!
+            Because much of the glue logic and hardware workarounds were iterated with AI assistance, there may still be edge-case bugs or non-standard HDL practices (see <a href="https://github.com/PaulStetsun/Next186-Tang-Nano-20K#-known-issues-limitations--open-questions" target="_blank" rel="noopener" style="color:var(--cyan);">Known Issues on GitHub</a>). Use at your own risk — and pull requests from experienced FPGA developers are very welcome!
           </p>
         </div>
       </div>
